@@ -63,6 +63,7 @@ const enableBoxes = () => {
   for (let box of boxes) {
     box.disabled = false;
     box.innerText = "";
+    box.classList.remove("win");
   }
 };
 
@@ -80,11 +81,18 @@ const checkWinner = () => {
 
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
+        highlightWinner(pattern);
         showWinner(pos1Val);
         return true;
       }
     }
   }
+};
+
+const highlightWinner = (pattern) => {
+  pattern.forEach((index) => {
+    boxes[index].classList.add("win");
+  });
 };
 
 newGameBtn.addEventListener("click", resetGame);
